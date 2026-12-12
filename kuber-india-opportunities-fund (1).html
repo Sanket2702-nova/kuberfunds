@@ -19,10 +19,15 @@
     .k-page {
       font-family: 'Source Sans 3', system-ui, sans-serif;
       font-size: 18px;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 78% 8%, rgba(184, 145, 70, .09), transparent 22rem),
+        radial-gradient(circle at 12% 42%, rgba(255, 255, 255, .045), transparent 26rem),
+        radial-gradient(circle at 88% 72%, rgba(184, 145, 70, .05), transparent 24rem),
+        var(--bg);
       color: #fff;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden
+      overflow-x: hidden;
+      isolation: isolate
     }
 
     .k-page * {
@@ -48,11 +53,27 @@
     .k-sec {
       padding: 120px 0;
       border-top: 1px solid rgba(184, 145, 70, .35);
-      position: relative
+      position: relative;
+      isolation: isolate
+    }
+
+    .k-sec::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, .018), transparent 28%),
+        radial-gradient(circle at 90% 20%, rgba(184, 145, 70, .028), transparent 16rem)
     }
 
     .k-tint {
-      background: rgba(184, 145, 70, .07)
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, .018), transparent 32%),
+        rgba(184, 145, 70, .065);
+      backdrop-filter: blur(8px) saturate(112%);
+      -webkit-backdrop-filter: blur(8px) saturate(112%)
     }
 
     .k-ic {
@@ -172,15 +193,33 @@
       font: 600 14px/1 'Source Sans 3', sans-serif;
       letter-spacing: .18em;
       text-transform: uppercase;
-      background: var(--gold);
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, .22), transparent 32%),
+        var(--gold);
       color: var(--bg);
-      border: 1px solid var(--gold)
+      border: 1px solid var(--gold);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .28),
+        0 12px 32px rgba(184, 145, 70, .12);
+      backdrop-filter: blur(12px) saturate(125%);
+      -webkit-backdrop-filter: blur(12px) saturate(125%);
+      transition: transform .25s ease, box-shadow .25s ease
+    }
+
+    .k-btn:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .32),
+        0 16px 38px rgba(184, 145, 70, .20)
     }
 
     .k-btn-ghost {
-      background: transparent;
+      background: rgba(255, 255, 255, .045);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, .45)
+      border: 1px solid rgba(255, 255, 255, .28);
+      backdrop-filter: blur(16px) saturate(125%);
+      -webkit-backdrop-filter: blur(16px) saturate(125%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10)
     }
 
     .k-page header {
@@ -220,7 +259,12 @@
       padding: 5px;
       border: 1px solid rgba(184, 145, 70, .2);
       border-radius: 999px;
-      background: rgba(255, 255, 255, .025)
+      background: rgba(255, 255, 255, .075);
+      backdrop-filter: blur(22px) saturate(135%);
+      -webkit-backdrop-filter: blur(22px) saturate(135%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .14),
+        0 12px 40px rgba(0, 0, 0, .10)
     }
 
     .k-nav-links a {
@@ -258,7 +302,13 @@
       align-items: center;
       min-height: 52px;
       padding: 0 24px;
-      border: 1px solid rgba(255, 255, 255, .35);
+      border: 1px solid rgba(255, 255, 255, .30);
+      background: rgba(255, 255, 255, .055);
+      backdrop-filter: blur(18px) saturate(130%);
+      -webkit-backdrop-filter: blur(18px) saturate(130%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .12),
+        0 10px 30px rgba(0, 0, 0, .10);
       font: 600 13px/1.2 'Source Sans 3', sans-serif;
       letter-spacing: .2em;
       text-transform: uppercase;
@@ -308,7 +358,11 @@
       border: 1px solid rgba(184, 145, 70, .6);
       display: flex;
       align-items: center;
-      justify-content: center
+      justify-content: center;
+      background: linear-gradient(145deg, rgba(184, 145, 70, .10), rgba(255, 255, 255, .025));
+      backdrop-filter: blur(10px) saturate(110%);
+      -webkit-backdrop-filter: blur(10px) saturate(110%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08)
     }
 
     .k-row .k-eyebrow {
@@ -324,25 +378,56 @@
       display: flex;
       flex-wrap: wrap;
       gap: 24px;
-      align-items: flex-end;
+      align-items: stretch;
       margin-top: 72px
     }
 
     .k-stair {
       flex: 1 1 300px;
+      min-height: 460px;
       border: 1px solid rgba(184, 145, 70, .5);
-      padding: 36px 32px 40px;
-      background: var(--bg)
+      padding: 36px 34px 38px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, .11) 0%, transparent 30%),
+        linear-gradient(145deg, rgba(184, 145, 70, .14), rgba(255, 255, 255, .045));
+      backdrop-filter: blur(24px) saturate(140%);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .14),
+        0 22px 60px rgba(0, 0, 0, .16);
+      transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease
+    }
+
+    .k-stair:hover {
+      transform: translateY(-6px);
+      border-color: rgba(184, 145, 70, .82);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .18),
+        0 28px 70px rgba(0, 0, 0, .24)
+    }
+
+    .k-stair > .k-ic-lg {
+      width: 30px;
+      height: 30px
     }
 
     .k-stair .k-out {
-      font-size: 96px;
-      margin: 28px 0 24px
+      font-size: clamp(72px, 6vw, 88px);
+      line-height: .9;
+      margin: 28px 0 30px
     }
 
     .k-stair .k-h3 {
-      font-size: 32px;
-      margin-bottom: 16px
+      min-height: 76px;
+      max-width: 280px;
+      font-size: clamp(26px, 2.3vw, 32px);
+      line-height: 1.05;
+      margin-bottom: 18px
+    }
+
+    .k-stair .k-body {
+      max-width: 300px;
+      font-size: 17px
     }
 
     .k-bars {
@@ -357,7 +442,10 @@
       flex: 1 1 260px;
       min-height: var(--h);
       border: 1px solid rgba(184, 145, 70, .6);
-      background: rgba(184, 145, 70, .1);
+      background: linear-gradient(145deg, rgba(184, 145, 70, .21), rgba(255, 255, 255, .048));
+      backdrop-filter: blur(20px) saturate(125%);
+      -webkit-backdrop-filter: blur(20px) saturate(125%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12);
       padding: 32px 28px;
       display: flex;
       flex-direction: column;
@@ -387,7 +475,10 @@
       height: 68px;
       border-radius: 50%;
       border: 1px solid var(--gold);
-      background: var(--bg);
+      background: linear-gradient(145deg, rgba(184, 145, 70, .16), rgba(255, 255, 255, .035));
+      backdrop-filter: blur(12px) saturate(115%);
+      -webkit-backdrop-filter: blur(12px) saturate(115%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -408,43 +499,191 @@
 
     .k-col {
       flex: 1 1 420px;
-      padding: 44px 40px
+      min-width: 0;
+      position: relative;
+      overflow: hidden;
+      padding: 40px 40px 32px;
+      isolation: isolate;
+      backdrop-filter: blur(24px) saturate(140%);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .16),
+        0 24px 80px rgba(0, 0, 0, .22);
+      transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease
     }
 
     .k-col-yes {
-      background: rgba(184, 145, 70, .1);
-      border: 1px solid rgba(184, 145, 70, .6)
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, .12) 0%, transparent 28%),
+        linear-gradient(145deg, rgba(184, 145, 70, .22), rgba(184, 145, 70, .055));
+      border: 1px solid rgba(184, 145, 70, .72)
     }
 
     .k-col-no {
-      border: 1px solid rgba(255, 255, 255, .28)
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, .10) 0%, transparent 28%),
+        linear-gradient(145deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .018));
+      border: 1px solid rgba(255, 255, 255, .22)
+    }
+
+    .k-col:hover {
+      transform: translateY(-6px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .16),
+        0 32px 90px rgba(0, 0, 0, .28)
+    }
+
+    .k-col-yes:hover {
+      border-color: rgba(184, 145, 70, .95)
+    }
+
+    .k-col::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 40px;
+      width: 88px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold), rgba(184, 145, 70, .15))
+    }
+
+    .k-col-no::before {
+      background: linear-gradient(90deg, rgba(255, 255, 255, .52), rgba(255, 255, 255, .08))
+    }
+
+    .k-col::after {
+      content: attr(data-watermark);
+      position: absolute;
+      right: -8px;
+      bottom: -42px;
+      z-index: -1;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 190px;
+      font-weight: 700;
+      line-height: 1;
+      color: rgba(255, 255, 255, .025)
+    }
+
+    .k-col-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid rgba(255, 255, 255, .13)
+    }
+
+    .k-col-head .k-h3 {
+      font-size: clamp(38px, 4vw, 52px)
+    }
+
+    .k-col-mark {
+      font: 600 12px/1 'Source Sans 3', sans-serif;
+      letter-spacing: .26em;
+      color: var(--gold);
+      white-space: nowrap
+    }
+
+    .k-col-no .k-col-mark {
+      color: rgba(255, 255, 255, .48)
     }
 
     .k-col ul {
       list-style: none;
-      margin: 28px 0 0;
+      margin: 10px 0 0;
       padding: 0
     }
 
     .k-col li {
       display: flex;
-      gap: 16px;
-      align-items: flex-start;
-      padding: 18px 0;
-      border-top: 1px solid rgba(255, 255, 255, .16);
-      font-size: 19px;
+      gap: 14px;
+      align-items: center;
+      min-height: 82px;
+      padding: 14px 0;
+      border-top: 1px solid rgba(255, 255, 255, .12);
+      font-size: 16px;
       line-height: 1.5;
       color: rgba(255, 255, 255, .9)
     }
 
-    .k-col li .k-ic {
-      margin-top: 2px
+    .k-col li:first-child {
+      border-top: 0
+    }
+
+    .k-principle-icon {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      border: 1px solid rgba(184, 145, 70, .48);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      background: rgba(184, 145, 70, .06)
+    }
+
+    .k-col-no .k-principle-icon {
+      border-color: rgba(255, 255, 255, .18);
+      color: rgba(255, 255, 255, .5);
+      background: rgba(255, 255, 255, .025)
+    }
+
+    .k-principle-icon .k-ic {
+      width: 17px;
+      height: 17px
+    }
+
+    .k-principle-copy {
+      flex: 1
+    }
+
+    .k-principle-n {
+      width: 28px;
+      flex: 0 0 28px;
+      font: 600 11px/1 'Source Sans 3', sans-serif;
+      letter-spacing: .16em;
+      color: rgba(255, 255, 255, .32);
+      text-align: right
+    }
+
+    .k-stand-header {
+      display: grid;
+      grid-template-columns: minmax(0, 780px) 1fr;
+      align-items: end;
+      gap: 40px
+    }
+
+    .k-stand-header .k-h2 {
+      margin: 0
+    }
+
+    .k-stand-side {
+      justify-self: end;
+      width: 170px;
+      border-top: 1px solid rgba(184, 145, 70, .5);
+      padding-top: 14px;
+      font: 600 11px/1.5 'Source Sans 3', sans-serif;
+      letter-spacing: .22em;
+      color: var(--gold);
+      text-transform: uppercase
+    }
+
+    .k-stand-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 56px
     }
 
     .k-person {
       flex: 1 1 280px;
       border: 1px solid rgba(184, 145, 70, .5);
-      padding: 36px 32px
+      padding: 36px 32px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, .09), rgba(184, 145, 70, .055));
+      backdrop-filter: blur(20px) saturate(125%);
+      -webkit-backdrop-filter: blur(20px) saturate(125%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12)
     }
 
     .k-avatar {
@@ -500,7 +739,11 @@
       flex: 1 1 340px;
       padding: 36px 32px 40px;
       border-right: 1px solid rgba(184, 145, 70, .45);
-      border-bottom: 1px solid rgba(184, 145, 70, .45)
+      border-bottom: 1px solid rgba(184, 145, 70, .45);
+      background: rgba(255, 255, 255, .032);
+      backdrop-filter: blur(16px) saturate(125%);
+      -webkit-backdrop-filter: blur(16px) saturate(125%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08)
     }
 
     .k-term .k-eyebrow {
@@ -524,7 +767,11 @@
       padding: 40px 32px;
       display: flex;
       flex-direction: column;
-      gap: 14px
+      gap: 14px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, .09), rgba(184, 145, 70, .048));
+      backdrop-filter: blur(20px) saturate(125%);
+      -webkit-backdrop-filter: blur(20px) saturate(125%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12)
     }
 
     .k-gov .k-eyebrow {
@@ -549,7 +796,12 @@
     }
 
     .k-cta {
-      overflow: hidden
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, .028), transparent 32%),
+        rgba(255, 255, 255, .012);
+      backdrop-filter: blur(10px) saturate(118%);
+      -webkit-backdrop-filter: blur(10px) saturate(118%)
     }
 
     .k-cta-h {
@@ -574,7 +826,14 @@
     .k-contact span {
       display: inline-flex;
       align-items: center;
-      gap: 12px
+      gap: 12px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      background: rgba(255, 255, 255, .035);
+      backdrop-filter: blur(14px) saturate(120%);
+      -webkit-backdrop-filter: blur(14px) saturate(120%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08)
     }
 
     .k-skyline {
@@ -593,7 +852,11 @@
       color: rgba(255, 255, 255, .66);
       padding: 56px 0;
       font-size: 14px;
-      line-height: 1.7
+      line-height: 1.7;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .025), rgba(184, 145, 70, .018));
+      backdrop-filter: blur(18px) saturate(125%);
+      -webkit-backdrop-filter: blur(18px) saturate(125%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .055)
     }
 
     @media(max-width:760px) {
@@ -609,6 +872,38 @@
         padding: 32px 24px
       }
 
+      .k-stand-header {
+        grid-template-columns: 1fr
+      }
+
+      .k-stand-side {
+        display: none
+      }
+
+      .k-stand-grid {
+        margin-top: 40px
+      }
+
+      .k-col-head {
+        align-items: flex-start
+      }
+
+      .k-col-head .k-h3 {
+        font-size: 36px
+      }
+
+      .k-col-mark {
+        display: none
+      }
+
+      .k-col li {
+        min-height: 74px
+      }
+
+      .k-principle-n {
+        display: none
+      }
+
       .k-row {
         gap: 18px
       }
@@ -620,6 +915,7 @@
       }
 
       .k-stair {
+        min-height: 0;
         margin-top: 0 !important
       }
 
@@ -909,7 +1205,7 @@
         <p class="k-eyebrow">What we believe</p>
         <h2 class="k-h2">Three convictions. Everything else follows from them.</h2>
         <div class="k-stairs">
-          <div class="k-stair" style="margin-top:112px">
+          <div class="k-stair">
             <svg class="k-ic k-ic-lg">
               <use href="#i-compass" />
             </svg>
@@ -918,7 +1214,7 @@
             <p class="k-body">We take a top-down approach. We read the forces shaping the economy, then channel our
               focus and energy into the few things that matter most, instead of spreading thin across everything.</p>
           </div>
-          <div class="k-stair" style="margin-top:56px">
+          <div class="k-stair">
             <svg class="k-ic k-ic-lg">
               <use href="#i-users" />
             </svg>
@@ -1027,44 +1323,37 @@
     <!-- WILL / WON'T -->
     <section class="k-sec k-tint">
       <div class="k-wrap">
-        <p class="k-eyebrow">What we stand for</p>
-        <h2 class="k-h2">What we will do, and what we will not.</h2>
-        <div style="display:flex;flex-wrap:wrap;gap:24px;margin-top:64px">
-          <div class="k-col k-col-yes">
-            <h3 class="k-h3" style="font-size:44px">We will</h3>
+        <div class="k-stand-header">
+          <div>
+            <p class="k-eyebrow">What we stand for</p>
+            <h2 class="k-h2">What we will do,<br>and what we will not.</h2>
+          </div>
+          <div class="k-stand-side">Conviction with<br>disciplined restraint</div>
+        </div>
+        <div class="k-stand-grid">
+          <div class="k-col k-col-yes" data-watermark="YES">
+            <div class="k-col-head">
+              <h3 class="k-h3">We will</h3>
+              <span class="k-col-mark">OUR CONVICTIONS</span>
+            </div>
             <ul>
-              <li><svg class="k-ic">
-                  <use href="#i-check" />
-                </svg>Back promoters with deep experience, vision and a hunger to build.</li>
-              <li><svg class="k-ic">
-                  <use href="#i-check" />
-                </svg>Keep a focused portfolio of our highest-conviction ideas.</li>
-              <li><svg class="k-ic">
-                  <use href="#i-check" />
-                </svg>Look first for growth, and insist it shows up in margins, cash flows and profits.</li>
-              <li><svg class="k-ic">
-                  <use href="#i-check" />
-                </svg>Look across small cap, micro cap and SME companies for what others overlook.</li>
+              <li><span class="k-principle-icon"><svg class="k-ic"><use href="#i-check" /></svg></span><span class="k-principle-copy">Back promoters with deep experience, vision and a hunger to build.</span><span class="k-principle-n">01</span></li>
+              <li><span class="k-principle-icon"><svg class="k-ic"><use href="#i-check" /></svg></span><span class="k-principle-copy">Keep a focused portfolio of our highest-conviction ideas.</span><span class="k-principle-n">02</span></li>
+              <li><span class="k-principle-icon"><svg class="k-ic"><use href="#i-check" /></svg></span><span class="k-principle-copy">Look first for growth, and insist it shows up in margins, cash flows and profits.</span><span class="k-principle-n">03</span></li>
+              <li><span class="k-principle-icon"><svg class="k-ic"><use href="#i-check" /></svg></span><span class="k-principle-copy">Look across small cap, micro cap and SME companies for what others overlook.</span><span class="k-principle-n">04</span></li>
             </ul>
           </div>
-          <div class="k-col k-col-no">
-            <h3 class="k-h3" style="font-size:44px">We will not</h3>
+          <div class="k-col k-col-no" data-watermark="NO">
+            <div class="k-col-head">
+              <h3 class="k-h3">We will not</h3>
+              <span class="k-col-mark">OUR LIMITS</span>
+            </div>
             <ul>
-              <li><svg class="k-ic k-ic-dim">
-                  <use href="#i-cross" />
-                </svg>Chase growth that burns cash with no path to profit.</li>
-              <li><svg class="k-ic k-ic-dim">
-                  <use href="#i-cross" />
-                </svg>Back a story ahead of a promoter’s track record.</li>
-              <li><svg class="k-ic k-ic-dim">
-                  <use href="#i-cross" />
-                </svg>Spread thin across every fashionable theme.</li>
-              <li><svg class="k-ic k-ic-dim">
-                  <use href="#i-cross" />
-                </svg>Invest where the economics work only if the narrative holds.</li>
-              <li><svg class="k-ic k-ic-dim">
-                  <use href="#i-cross" />
-                </svg>Confuse a small company with a good one.</li>
+              <li><span class="k-principle-icon"><svg class="k-ic k-ic-dim"><use href="#i-cross" /></svg></span><span class="k-principle-copy">Chase growth that burns cash with no path to profit.</span><span class="k-principle-n">01</span></li>
+              <li><span class="k-principle-icon"><svg class="k-ic k-ic-dim"><use href="#i-cross" /></svg></span><span class="k-principle-copy">Back a story ahead of a promoter’s track record.</span><span class="k-principle-n">02</span></li>
+              <li><span class="k-principle-icon"><svg class="k-ic k-ic-dim"><use href="#i-cross" /></svg></span><span class="k-principle-copy">Spread thin across every fashionable theme.</span><span class="k-principle-n">03</span></li>
+              <li><span class="k-principle-icon"><svg class="k-ic k-ic-dim"><use href="#i-cross" /></svg></span><span class="k-principle-copy">Invest where the economics work only if the narrative holds.</span><span class="k-principle-n">04</span></li>
+              <li><span class="k-principle-icon"><svg class="k-ic k-ic-dim"><use href="#i-cross" /></svg></span><span class="k-principle-copy">Confuse a small company with a good one.</span><span class="k-principle-n">05</span></li>
             </ul>
           </div>
         </div>
@@ -1081,20 +1370,16 @@
           </div>
           <div class="k-split-r k-committee-grid" aria-label="Committee members">
             <div class="k-person k-person-committee">
-              <div class="k-avatar"><img src="committee-member-1.jpg" alt="Committee Member 1"></div>
+              <div class="k-avatar"><img src="images/committee-member-1.jpg" alt="Committee Member 1"></div>
               <h3 class="k-h3">Committee Member 1</h3>
             </div>
             <div class="k-person k-person-committee">
-              <div class="k-avatar"><img src="committee-member-2.jpg" alt="Committee Member 2"></div>
+              <div class="k-avatar"><img src="images/committee-member-2.jpg" alt="Committee Member 2"></div>
               <h3 class="k-h3">Committee Member 2</h3>
             </div>
             <div class="k-person k-person-committee">
-              <div class="k-avatar"><img src="committee-member-3.jpg" alt="Committee Member 3"></div>
+              <div class="k-avatar"><img src="images/committee-member-3.jpg" alt="Committee Member 3"></div>
               <h3 class="k-h3">Committee Member 3</h3>
-            </div>
-            <div class="k-person k-person-committee">
-              <div class="k-avatar"><img src="committee-member-4.jpg" alt="Committee Member 4"></div>
-              <h3 class="k-h3">Committee Member 4</h3>
             </div>
           </div>
         </div>
@@ -1111,14 +1396,14 @@
           </div>
           <div class="k-split-r" style="display:flex;flex-wrap:wrap;gap:24px">
             <div class="k-person">
-              <div class="k-avatar"><img src="committee-member-2.jpg" alt="Vismay Shah"></div>
+              <div class="k-avatar"><img src="images/committee-member-4.jpg" alt="Vismay Shah"></div>
               <h3 class="k-h3" style="font-size:36px">Vismay Shah</h3>
-              <p class="k-eyebrow" style="margin:12px 0 16px;font-size:12px">Promoter, Cure Spects Group</p>
-              <p class="k-body">Promoter of Cure Spects Group, a chain of ophthalmology clinics in Gujarat. He is
-                responsible for the group’s financial management.</p>
+              <p class="k-eyebrow" style="margin:12px 0 16px;font-size:12px">Director, Agnosto IM</p>
+              <p class="k-body">Director at Agnosto IM, where he contributes investment and financial management
+                expertise to the fund’s investment strategy and governance.</p>
             </div>
             <div class="k-person">
-              <div class="k-avatar"><img src="committee-member-3.jpg" alt="Amankumar Jain"></div>
+              <div class="k-avatar"><img src="images/committee-member-3.jpg" alt="Amankumar Jain"></div>
               <h3 class="k-h3" style="font-size:36px">Amankumar Jain</h3>
               <p class="k-eyebrow" style="margin:12px 0 16px;font-size:12px">Fund Manager, KUBER India Opportunities
                 Fund</p>
@@ -1152,7 +1437,7 @@
               <use href="#i-coins" />
             </svg>
             <p class="k-eyebrow">Target fund size</p>
-            <div class="k-val">₹250 Crores</div>
+            <div class="k-val">₹500 Crores</div>
           </div>
           <div class="k-term"><svg class="k-ic k-ic-lg">
               <use href="#i-percent" />
@@ -1242,8 +1527,10 @@
           alt="KUBER India Opportunities Fund">
         <p style="margin:18px 0 0">SEBI Registered Category III Alternative Investment Fund · Registration No.
           IN/AIF3/25-26/2030</p>
-        <p style="margin:10px 0 0;max-width:820px">[Disclaimer text from the existing website, to be pasted as
-          approved.]</p>
+        <p style="margin:10px 0 0;max-width:820px">This website is for informational purposes only and does not
+          constitute an offer, solicitation or investment advice. Investment in an Alternative Investment Fund is
+          subject to risk, including possible loss of principal. Prospective investors should review the scheme
+          documents and seek independent professional advice before investing.</p>
         <p style="margin:10px 0 0">© 2026 KUBER INDIA OPPORTUNITIES FUND</p>
       </div>
     </footer>
